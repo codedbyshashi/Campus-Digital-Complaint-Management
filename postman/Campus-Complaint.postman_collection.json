@@ -1,0 +1,186 @@
+{
+  "info": {
+    "_postman_id": "4f7d6c9a-3d68-4b76-9e66-8f4c9e0f3c3f",
+    "name": "Campus Digital Complaint Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (Student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Student One\",\n  \"email\": \"student1@campus.local\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"superadmin@campus.local\",\n  \"password\": \"superadmin123\"\n}" }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/auth/logout", "host": ["{{baseUrl}}"], "path": ["api", "auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "item": [
+        {
+          "name": "Create complaint",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/complaints", "host": ["{{baseUrl}}"], "path": ["api", "complaints"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Water leakage\",\n  \"category\": \"Hostel\",\n  \"description\": \"Water is leaking near room 204.\",\n  \"priority\": \"HIGH\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List my complaints",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/complaints/mine", "host": ["{{baseUrl}}"], "path": ["api", "complaints", "mine"] }
+          }
+        },
+        {
+          "name": "Get complaint detail",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/complaints/1", "host": ["{{baseUrl}}"], "path": ["api", "complaints", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List complaints (filters)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/complaints?status=NEW",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "complaints"],
+              "query": [{ "key": "status", "value": "NEW" }]
+            }
+          }
+        },
+        {
+          "name": "Update status (multipart + proof)",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/admin/complaints/1/status", "host": ["{{baseUrl}}"], "path": ["api", "admin", "complaints", "1", "status"] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "newStatus", "value": "RESOLVED", "type": "text" },
+                { "key": "remarks", "value": "Fixed and verified.", "type": "text" },
+                { "key": "proof", "type": "file", "src": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List notifications",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/notifications", "host": ["{{baseUrl}}"], "path": ["api", "notifications"] }
+          }
+        },
+        {
+          "name": "Mark notification read",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/notifications/1/read", "host": ["{{baseUrl}}"], "path": ["api", "notifications", "1", "read"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Super Admin",
+      "item": [
+        {
+          "name": "Analytics",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/super-admin/analytics", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "analytics"] }
+          }
+        },
+        {
+          "name": "List admins",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/super-admin/admins", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "admins"] }
+          }
+        },
+        {
+          "name": "Create admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/super-admin/admins", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "admins"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Hostel Admin\",\n  \"email\": \"hostel-admin@campus.local\",\n  \"password\": \"password123\",\n  \"department\": \"Hostel\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Disable admin",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/super-admin/admins/1/disable", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "admins", "1", "disable"] }
+          }
+        },
+        {
+          "name": "Enable admin",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/super-admin/admins/1/enable", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "admins", "1", "enable"] }
+          }
+        },
+        {
+          "name": "Delete admin",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/super-admin/admins/1", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "admins", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
